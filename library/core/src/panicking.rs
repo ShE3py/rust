@@ -347,7 +347,7 @@ fn panic_invalid_enum_construction(source: u128) -> ! {
 #[rustc_nounwind]
 fn panic_cannot_unwind() -> ! {
     // Keep the text in sync with `UnwindTerminateReason::as_str` in `rustc_middle`.
-    panic_nounwind("panic in a function that cannot unwind")
+    panic_nounwind_nobacktrace("panic in a function that cannot unwind")
 }
 
 /// Panics because we are unwinding out of a destructor during cleanup.
